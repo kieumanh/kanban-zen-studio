@@ -204,3 +204,4 @@ tests/mountain-edge-browser.mjs
 tests/nav-polish-browser.mjs
 tests/weekly-review-layout-browser.mjs
 tests/spend-book-browser.mjs
+tests/tu-vi-layout-browser.mjs

@@ -121,6 +121,7 @@ try {
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await h.show(page, 'growth');
+      await page.evaluate(() => { const d = document.querySelector('details.gr-how-more'); if (d) d.open = true; }); // v2.90.0: mở khối Từ cấp 91 trở lên
       const b = await page.evaluate(() => {
         const bar = document.querySelector('.gr-realm [role=progressbar]'), lad = document.querySelector('.gr-ladder');
         return {

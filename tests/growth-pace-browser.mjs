@@ -106,6 +106,7 @@ try {
       await h.show(page, 'growth');
       assert.equal(await page.locator('.gr-rank').textContent(), 'Cấp 98/100 · Bán Bộ Thành Thần', 'cấp ở 5.000 điểm' + at);
       assert.equal(await page.locator('.gr-realm-ahead').textContent(), '5.000 điểm tu vi · còn 110 điểm lên cấp 99', 'còn bao nhiêu điểm' + at);
+      await page.evaluate(() => { const d = document.querySelector('details.gr-how-more'); if (d) d.open = true; }); // v2.90.0: mở khối Từ cấp 91 trở lên
       const main = await page.evaluate(() => document.querySelector('#main').innerText.replace(/\s+/g, ' '));
       assert.match(main, /Nhịp chuẩn của thang: khoảng 5,6 điểm mỗi ngày \(chừng 5–6 việc\): hai năm đi hết 90 cấp đầu, thêm một năm thì thành Thần ở cấp 100\./, 'Tâm pháp nêu nhịp chuẩn' + at);
       assert.match(main, /Từ cấp 91, mỗi cấp tốn gấp đôi cấp trước: 2, 4, 8 … 512 điểm ở cấp 99\. Cấp 100 là ải nặng nhất: 1\.024 điểm, gần bằng cả chín cấp trước cộng lại\. Đủ 6\.134 điểm thì đột phá thành Thần\. Trên Thần còn 3 thần cấp tới Thần Vương, mỗi thần cấp 2\.048 điểm\./, 'Tâm pháp nêu thang mới' + at);

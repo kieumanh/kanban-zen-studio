@@ -178,6 +178,18 @@
 .gr-how-list{display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .gr-how-list li{padding-left:18px;position:relative}
 .gr-how-list li:before{content:'';position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:#7950c8}
+/* v2.90.0 (Tu vi gọn): Tâm pháp chia ba nhóm có tiêu đề; từ 820 px hai cột, từ 1180 px ba cột; phần từ cấp 91 trở lên gấp lại sẵn. */
+.gr-how-groups{display:grid;gap:14px;margin:0}
+.gr-how-group h3{margin:0 0 6px;font:700 15px/1.3 var(--serif);color:var(--ink)}
+.gr-how .gr-how-list{font-size:15px;line-height:1.6}
+.gr-how-more{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.gr-how-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink)}
+.gr-how-more[open]>summary{margin-bottom:6px}
+.gr-how-more>summary::-webkit-details-marker{display:none}
+.gr-how-more>summary::after{content:'+';margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}
+.gr-how-more[open]>summary::after{content:'−'}
+@media (min-width:820px){.gr-how-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start}}
+@media (min-width:1180px){.gr-how-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* chọn nhân vật */
 .gr-start .help-copy{margin-bottom:14px}
 .gr-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}

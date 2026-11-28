@@ -4992,6 +4992,18 @@
 :root[data-style=giangho] .gr-how-list li:before {
     background: #bc3643
 }
+:root[data-style=giangho] .gr-how-group h3 {
+    color: var(--ink)
+}
+:root[data-style=giangho] .gr-how-more {
+    border-top: 1px dashed var(--line)
+}
+:root[data-style=giangho] .gr-how-more>summary {
+    color: var(--ink)
+}
+:root[data-style=giangho] .gr-how-more>summary::after {
+    color: var(--muted)
+}
 :root[data-style=giangho] .gr-card {
     border: 2px solid var(--line);
     background: var(--paper)
@@ -12938,6 +12950,18 @@
 }
 :root[data-style=giangho][data-theme=dark] .gr-how-list li:before {
     background: #bc3643
+}
+:root[data-style=giangho][data-theme=dark] .gr-how-group h3 {
+    color: var(--ink)
+}
+:root[data-style=giangho][data-theme=dark] .gr-how-more {
+    border-top: 1px dashed var(--line)
+}
+:root[data-style=giangho][data-theme=dark] .gr-how-more>summary {
+    color: var(--ink)
+}
+:root[data-style=giangho][data-theme=dark] .gr-how-more>summary::after {
+    color: var(--muted)
 }
 :root[data-style=giangho][data-theme=dark] .gr-card {
     border: 2px solid var(--line);

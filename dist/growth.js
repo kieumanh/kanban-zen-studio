@@ -344,9 +344,24 @@
       : 'Sở trường: <strong>' + ex.top.name + '</strong> (' + fmt(ex.mx) + ') · Cần khổ luyện: <strong>' + ex.low.name + '</strong> (' + fmt(ex.mn) + ')';
     // v2.68.0 (Phân Đường): các khối được đánh dấu bằng M(...) rồi growth-tabs.js xếp vào tab con (thiếu tệp thì bỏ dấu, hiện đủ như cũ).
     const M = (k) => '<!--gr-tab:' + k + '-->';
-    const html = '<div class="gr-page">' + heading('GIANG HỒ TU LUYỆN', 'Tu vi của ' + esc(heroName()), sub, '<div class="gr-head-actions"><button type="button" class="btn primary" data-gr-spend>Đổi bảo vật</button><button type="button" class="btn" data-gr-report>Xem báo cáo tu luyện</button><button type="button" class="btn" data-gr-change>Đổi hiệp khách</button></div>') +
+    const html = '<div class="gr-page">' + heading('GIANG HỒ TU LUYỆN', 'Tu vi của ' + esc(heroName()), sub, '<div class="gr-head-actions"><button type="button" class="btn primary" data-gr-spend>Đổi bảo vật</button><button type="button" class="btn" data-gr-report>Xem báo cáo tu luyện</button></div>') +
       M('today') + (window.zenQueue ? window.zenQueue.card() : '') + '<div class="gr-grid">' + stage(s) + '<section class="panel gr-radar-panel" aria-label="Bát phương đồ nội lực"><h2>Bát phương đồ</h2><div class="gr-radar-wrap" id="gr-radar">' + radar(s) + '</div><p class="gr-summary">' + summary + '</p>' + wallet(s) + (window.zenStore ? '<p class="gr-store-go"><button type="button" class="btn" data-gr-store-go>Ghé Tàng Bảo Các</button></p>' : '') + '</section></div>' +
-      M('story') + (window.zenStory ? window.zenStory.panel() : '') + M('gods') + (window.zenGods ? window.zenGods.panel() : '') /* v2.13.0 Thần giới */ + M('octa') + (window.zenAch ? window.zenAch.panel() : '') /* v1.99.0 Bảng vàng */ + axisRows(s) + history() + M('store') + (window.zenStore ? window.zenStore.panel() : '') /* v2.34.0 Tàng Bảo Các */ + spendPanel() + M('how') + '<section class="panel gr-how"><h2>Tâm pháp tu luyện</h2><ul class="gr-how-list"><li>Mỗi việc hoàn thành cho các hạ <strong>2 lần vận công</strong> (1 điểm). Bảng vận công hiện ra trước lời chúc mừng.</li><li>Mỗi lần bấm <strong>+</strong> dồn 0,5 điểm vào mạch đã chọn; dồn cả hai lần vào một mạch cũng được.</li><li>Mỗi việc chỉ được vận công một lần.</li><li>Bấm <strong>Đổi bảo vật</strong> để ghi lại món đã mua hoặc quy đổi; tu vi bị trừ khỏi Bát phương đồ. Ghi nhầm thì sửa hoặc hủy quy đổi để hoàn điểm. Cấp và cảnh giới tính theo tổng tu vi đã luyện nên không tụt khi đổi bảo vật.</li><li><strong>100 cấp</strong> chia 10 cảnh giới, mỗi cấp một danh xưng. Cảnh giới sau tốn chừng gấp đôi cảnh giới trước: 0,5 điểm mỗi cấp ở Sơ nhập giang hồ, 1 điểm ở Tam lưu cao thủ… 170,5 điểm ở Thiên nhân hợp nhất.</li><li>Cấp 10, 20 … 90 là <strong>ải đột phá</strong> sang cảnh giới mới, tốn chừng ba lần cấp thường.</li><li><strong>Nhịp chuẩn</strong> của thang: ' + paceText() + '.</li><li>Từ cấp 91, <strong>mỗi cấp tốn gấp đôi cấp trước</strong>: ' + doublingText() + ' điểm ở cấp 99. Cấp 100 là ải nặng nhất: ' + fmt(levelCost(GOD)) + ' điểm, gần bằng cả chín cấp trước cộng lại. Đủ ' + fmt(LEVEL_AT[GOD]) + ' điểm thì đột phá thành Thần. Trên Thần còn 3 thần cấp tới <strong>Thần Vương</strong>, mỗi thần cấp ' + fmt(NORMAL[10]) + ' điểm.</li><li>Từ cấp 100, <strong>đủ điểm chưa đủ để lên cấp</strong>: còn phải lĩnh ngộ tám quy luật tự nhiên (điểm đã tích lũy của tám chỉ số) và thắng các vị thần đang giữ ngôi. Xem khung Thần giới.</li></ul>' + scaleTable(r) + '</section>' + M('end') + '</div>';
+      M('story') + (window.zenStory ? window.zenStory.panel() : '') + M('gods') + (window.zenGods ? window.zenGods.panel() : '') /* v2.13.0 Thần giới */ + M('octa') + (window.zenAch ? window.zenAch.panel() : '') /* v1.99.0 Bảng vàng */ + axisRows(s) + history() + M('store') + (window.zenStore ? window.zenStore.panel() : '') /* v2.34.0 Tàng Bảo Các */ + spendPanel() + M('how') + '<section class="panel gr-how"><h2>Tâm pháp tu luyện</h2>' +
+        '<div class="gr-how-groups">' +
+        '<div class="gr-how-group"><h3>Vận công</h3><ul class="gr-how-list">' +
+        '<li>Mỗi việc hoàn thành cho các hạ <strong>2 lần vận công</strong> (1 điểm). Bảng vận công hiện ra trước lời chúc mừng.</li>' +
+        '<li>Mỗi lần bấm <strong>+</strong> dồn 0,5 điểm vào mạch đã chọn; dồn cả hai lần vào một mạch cũng được.</li>' +
+        '<li>Mỗi việc chỉ được vận công một lần.</li></ul></div>' +
+        '<div class="gr-how-group"><h3>Bảo vật</h3><ul class="gr-how-list">' +
+        '<li>Bấm <strong>Đổi bảo vật</strong> để ghi lại món đã mua hoặc quy đổi; tu vi bị trừ khỏi Bát phương đồ. Ghi nhầm thì sửa hoặc hủy quy đổi để hoàn điểm. Cấp và cảnh giới tính theo tổng tu vi đã luyện nên không tụt khi đổi bảo vật.</li></ul></div>' +
+        '<div class="gr-how-group"><h3>Cảnh giới và cấp</h3><ul class="gr-how-list">' +
+        '<li><strong>100 cấp</strong> chia 10 cảnh giới, mỗi cấp một danh xưng. Cảnh giới sau tốn chừng gấp đôi cảnh giới trước: 0,5 điểm mỗi cấp ở Sơ nhập giang hồ, 1 điểm ở Tam lưu cao thủ… 170,5 điểm ở Thiên nhân hợp nhất.</li>' +
+        '<li>Cấp 10, 20 … 90 là <strong>ải đột phá</strong> sang cảnh giới mới, tốn chừng ba lần cấp thường.</li>' +
+        '<li><strong>Nhịp chuẩn</strong> của thang: ' + paceText() + '.</li></ul></div>' +
+        '</div>' +
+        '<details class="gr-how-more"><summary>Từ cấp 91 trở lên</summary><ul class="gr-how-list">' +
+        '<li>Từ cấp 91, <strong>mỗi cấp tốn gấp đôi cấp trước</strong>: ' + doublingText() + ' điểm ở cấp 99. Cấp 100 là ải nặng nhất: ' + fmt(levelCost(GOD)) + ' điểm, gần bằng cả chín cấp trước cộng lại. Đủ ' + fmt(LEVEL_AT[GOD]) + ' điểm thì đột phá thành Thần. Trên Thần còn 3 thần cấp tới <strong>Thần Vương</strong>, mỗi thần cấp ' + fmt(NORMAL[10]) + ' điểm.</li>' +
+        '<li>Từ cấp 100, <strong>đủ điểm chưa đủ để lên cấp</strong>: còn phải lĩnh ngộ tám quy luật tự nhiên (điểm đã tích lũy của tám chỉ số) và thắng các vị thần đang giữ ngôi. Xem khung Thần giới.</li></ul></details>' + scaleTable(r) + '</section>' + M('end') + '</div>';
     return window.zenTabs ? window.zenTabs.arrange(html, { level: r.level, earned: earnedTotal() }) : html.replace(/<!--gr-tab:\w+-->/g, '');
   }
 
@@ -1211,7 +1226,7 @@
     if (n) n.placeholder = HEROES[pickHero].title;
   });
   document.addEventListener('click', (e) => {
-    const t = e.target.closest?.('[data-gr-plus],[data-gr-undo],[data-gr-skip],[data-gr-save],[data-gr-confirm],[data-gr-cancel],[data-gr-change],[data-gr-pose],[data-gr-report],[data-gr-back]');
+    const t = e.target.closest?.('[data-gr-plus],[data-gr-undo],[data-gr-skip],[data-gr-save],[data-gr-confirm],[data-gr-cancel],[data-gr-pose],[data-gr-report],[data-gr-back]');
     if (!t) return;
     if (t.dataset.grPlus !== undefined) {
       if (!award || award.spent >= award.steps) return;
@@ -1244,12 +1259,6 @@
       stopTimer();
       render();
       return window.scrollTo({ top: 0, left: 0 });
-    }
-    if (t.hasAttribute('data-gr-change')) {
-      pickHero = growth()?.hero || 'nam';
-      changing = true;
-      stopTimer();
-      return render();
     }
     if (t.hasAttribute('data-gr-cancel')) {
       changing = false;
