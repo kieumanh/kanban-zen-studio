@@ -6770,9 +6770,6 @@
     background: var(--zen-primary-gradient);
     color: #ffffff
 }
-:root[data-style=giangho] .zen-pin-title {
-    color: #362417
-}
 :root[data-style=giangho] #editor.keep-editor .note-composer .zen-note-pin-panel .zen-pin-text .zen-editor-pin-hint {
     color: var(--zen-text-muted)
 }
@@ -14728,9 +14725,6 @@
 :root[data-style=giangho][data-theme=dark] .zen-editor-pin-row:has(.zen-editor-pin[aria-pressed='true']) .zen-pin-icon {
     background: var(--zen-primary-gradient);
     color: #ffffff
-}
-:root[data-style=giangho][data-theme=dark] .zen-pin-title {
-    color: #f3dbcb
 }
 :root[data-style=giangho][data-theme=dark] #editor.keep-editor .note-composer .zen-note-pin-panel .zen-pin-text .zen-editor-pin-hint {
     color: var(--zen-text-muted)

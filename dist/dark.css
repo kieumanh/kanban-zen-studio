@@ -3628,9 +3628,6 @@
 :root[data-theme=dark] .zen-editor-pin-row:has(.zen-editor-pin[aria-pressed='true']) .zen-pin-icon {
     color: #ffffff
 }
-:root[data-theme=dark] .zen-pin-title {
-    color: #dcd0ed
-}
 :root[data-theme=dark] #editor.keep-editor .note-composer .zen-note-pin-panel .zen-editor-pin {
     background: #1b181f
 }

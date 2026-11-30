@@ -855,8 +855,8 @@ textarea {
 #editor.keep-editor .note-composer .zen-note-pin-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0 0 20px;
+  gap: 10px;
+  margin: 0 0 16px;
   padding: 0;
   border: 0;
   background: none;
@@ -866,9 +866,9 @@ textarea {
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   margin: 0;
-  padding: 16px;
+  padding: 12px;
   min-width: 0;
   border: 1px solid #e2d6eb;
   border-radius: 16px;
@@ -882,17 +882,17 @@ textarea {
 }
 .zen-pin-head {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
 }
 .zen-pin-icon {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: #f1e9f8;
   color: var(--zen-text-accent);
   transition: background 0.18s, color 0.18s, transform 0.18s;
@@ -907,13 +907,13 @@ textarea {
   gap: 3px;
   min-width: 0;
 }
+/* v2.92.0: hai nút ghim gọn trong một hàng; tiêu đề trùng với chữ trên nút nên ẩn, mô tả ngắn giữ lại. */
 .zen-pin-title {
-  font: 650 14px/1.4 var(--sans);
-  color: #3b2d4c;
+  display: none;
 }
 #editor.keep-editor .note-composer .zen-note-pin-panel .zen-pin-text .zen-editor-pin-hint {
   text-align: left;
-  line-height: 1.55;
+  line-height: 1.4;
   font-size: 12px;
   color: var(--zen-text-muted);
 }
@@ -940,13 +940,15 @@ textarea {
   outline-offset: 2px;
 }
 @media (max-width: 520px) {
-  #editor.keep-editor .note-composer .zen-note-pin-panel {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
   #editor.keep-editor .note-composer .zen-note-pin-panel .zen-editor-pin-row {
-    padding: 14px;
-    gap: 12px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .zen-pin-head {
+    gap: 8px;
+  }
+  #editor.keep-editor .note-composer .zen-note-pin-panel .zen-editor-pin {
+    padding-inline: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
