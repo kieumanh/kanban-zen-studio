@@ -95,8 +95,11 @@ try {
       await until(() => server.workspace.growth?.hero === 'nu', 'lưu nhân vật lên máy chủ' + at);
       assert.equal(server.workspace.growth.name, 'Tiểu Liên');
       assert.deepEqual(server.workspace.growth.log, [], 'sổ điểm trống lúc bắt đầu' + at);
-      // v2.90.0: đã chọn nhân vật thì không còn nút Đổi hiệp khách.
-      assert.equal(await page.locator('[data-gr-change]').count(), 0, 'không còn nút Đổi hiệp khách' + at);
+      // Đổi nhân vật không mất điểm: chọn lại nam.
+      await page.click('[data-gr-change]');
+      await page.locator('.gr-card input[value="nam"]').check({ force: true });
+      await page.click('[data-gr-confirm]');
+      await page.waitForSelector('#gr-figure svg.gr-hero[data-hero="nam"]');
       await context.close();
     }
 

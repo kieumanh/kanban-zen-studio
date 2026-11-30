@@ -321,12 +321,14 @@ try {
       const { context, page, server } = await h.open(width, { touch, workspace: withSpend(keep)() });
       await h.show(page, 'growth');
       await openGrowthTab(page, 'all');
-      // v2.90.0: đã chọn nhân vật thì không còn nút Đổi hiệp khách; sổ quy đổi và điểm vẫn nằm nguyên.
-      assert.equal(await page.locator('[data-gr-change]').count(), 0, 'không còn nút Đổi hiệp khách' + at);
+      await page.click('[data-gr-change]');
+      await page.locator('.gr-card input[value="nu"]').check({ force: true });
+      await page.click('[data-gr-confirm]');
       await page.waitForSelector('#gr-radar svg.gr-radar');
-      assert.deepEqual(server.workspace.growth.spend, keep, 'sổ quy đổi vẫn giữ nguyên' + at);
+      await until(() => server.workspace.growth?.hero === 'nu', 'lưu nhân vật mới' + at);
+      assert.deepEqual(server.workspace.growth.spend, keep, 'đổi nhân vật vẫn giữ sổ quy đổi' + at);
       assert.equal(server.workspace.growth.log.length, 3, 'và sổ cộng điểm' + at);
-      assert.deepEqual(await radarValues(page), ['9', '6', '4', '0', '0', '0', '8', '2'], 'điểm vẫn đúng' + at);
+      assert.deepEqual(await radarValues(page), ['9', '6', '4', '0', '0', '0', '8', '2'], 'điểm vẫn đúng sau khi đổi nhân vật' + at);
 
       await page.evaluate(() => {
         contentReadOnly = true;

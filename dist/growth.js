@@ -344,7 +344,7 @@
       : 'Sở trường: <strong>' + ex.top.name + '</strong> (' + fmt(ex.mx) + ') · Cần khổ luyện: <strong>' + ex.low.name + '</strong> (' + fmt(ex.mn) + ')';
     // v2.68.0 (Phân Đường): các khối được đánh dấu bằng M(...) rồi growth-tabs.js xếp vào tab con (thiếu tệp thì bỏ dấu, hiện đủ như cũ).
     const M = (k) => '<!--gr-tab:' + k + '-->';
-    const html = '<div class="gr-page">' + heading('GIANG HỒ TU LUYỆN', 'Tu vi của ' + esc(heroName()), sub, '<div class="gr-head-actions"><button type="button" class="btn primary" data-gr-spend>Đổi bảo vật</button><button type="button" class="btn" data-gr-report>Xem báo cáo tu luyện</button></div>') +
+    const html = '<div class="gr-page">' + heading('GIANG HỒ TU LUYỆN', 'Tu vi của ' + esc(heroName()), sub, '<div class="gr-head-actions"><button type="button" class="btn primary" data-gr-spend>Đổi bảo vật</button><button type="button" class="btn" data-gr-report>Xem báo cáo tu luyện</button><button type="button" class="btn" data-gr-change>Đổi hiệp khách</button></div>') +
       M('today') + (window.zenQueue ? window.zenQueue.card() : '') + '<div class="gr-grid">' + stage(s) + '<section class="panel gr-radar-panel" aria-label="Bát phương đồ nội lực"><h2>Bát phương đồ</h2><div class="gr-radar-wrap" id="gr-radar">' + radar(s) + '</div><p class="gr-summary">' + summary + '</p>' + wallet(s) + (window.zenStore ? '<p class="gr-store-go"><button type="button" class="btn" data-gr-store-go>Ghé Tàng Bảo Các</button></p>' : '') + '</section></div>' +
       M('story') + (window.zenStory ? window.zenStory.panel() : '') + M('gods') + (window.zenGods ? window.zenGods.panel() : '') /* v2.13.0 Thần giới */ + M('octa') + (window.zenAch ? window.zenAch.panel() : '') /* v1.99.0 Bảng vàng */ + axisRows(s) + history() + M('store') + (window.zenStore ? window.zenStore.panel() : '') /* v2.34.0 Tàng Bảo Các */ + spendPanel() + M('how') + '<section class="panel gr-how"><h2>Tâm pháp tu luyện</h2>' +
         '<div class="gr-how-groups">' +
@@ -1226,7 +1226,7 @@
     if (n) n.placeholder = HEROES[pickHero].title;
   });
   document.addEventListener('click', (e) => {
-    const t = e.target.closest?.('[data-gr-plus],[data-gr-undo],[data-gr-skip],[data-gr-save],[data-gr-confirm],[data-gr-cancel],[data-gr-pose],[data-gr-report],[data-gr-back]');
+    const t = e.target.closest?.('[data-gr-plus],[data-gr-undo],[data-gr-skip],[data-gr-save],[data-gr-confirm],[data-gr-cancel],[data-gr-change],[data-gr-pose],[data-gr-report],[data-gr-back]');
     if (!t) return;
     if (t.dataset.grPlus !== undefined) {
       if (!award || award.spent >= award.steps) return;
@@ -1259,6 +1259,12 @@
       stopTimer();
       render();
       return window.scrollTo({ top: 0, left: 0 });
+    }
+    if (t.hasAttribute('data-gr-change')) {
+      pickHero = growth()?.hero || 'nam';
+      changing = true;
+      stopTimer();
+      return render();
     }
     if (t.hasAttribute('data-gr-cancel')) {
       changing = false;
